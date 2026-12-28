@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <title>Вінниця • Таксі</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-BYLhxDMa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fbZTVs30.css">
+  </head>
+  <body>
+    <header class="panel">
+      <div class="logo"></div>
+      <div>Вінниця<small id="street">Соборна вулиця</small></div>
+    </header>
+    <aside>
+      <div class="panel stats">
+        <i data-lucide="wallet"></i><b id="cash">0 ₴</b><span></span
+        ><i data-lucide="users"></i><b id="trips">0</b>
+      </div>
+      <button id="pause" class="panel" title="Пауза та керування">
+        <i data-lucide="pause"></i>
+      </button>
+    </aside>
+    <div id="marker" hidden>
+      <span id="meters"></span><i data-lucide="map-pin"></i>
+    </div>
+    <section class="panel" id="card">
+      <div class="row">
+        <i data-lucide="radio"></i><strong id="status">Нове замовлення</strong
+        ><b id="price"></b>
+      </div>
+      <div id="stops">
+        <div id="origin"></div>
+        <div id="dest"></div>
+      </div>
+      <div class="row" id="buttons">
+        <button id="accept">Прийняти <kbd>E</kbd></button
+        ><button id="skip" title="Пропустити"><i data-lucide="x"></i></button>
+      </div>
+    </section>
+    <div id="reroute" role="status" hidden>Маршрут оновлено</div>
+    <div id="speed">
+      <span id="damage" hidden></span><b id="km">0</b> км/год
+    </div>
+    <button id="map" title="Мапа (M)">
+      <canvas width="500" height="500"></canvas><kbd>M</kbd>
+    </button>
+    <a
+      href="https://www.openstreetmap.org/copyright"
+      target="_blank"
+      rel="noreferrer"
+      >© OpenStreetMap contributors</a
+    >
+    <nav>
+      <button data-code="KeyA">←</button><button data-code="KeyD">→</button
+      ><button data-code="KeyS">↓</button><button data-code="Space">■</button
+      ><button data-code="KeyW">↑</button>
+    </nav>
+    <dialog class="panel">
+      <h2>Пауза</h2>
+      <p>W A S D / стрілки — рух</p>
+      <p>Пробіл — гальмо</p>
+      <p>E — прийняти, забрати, висадити</p>
+      <p>X — пропустити замовлення</p>
+      <p>M — мапа міста</p>
+      <p style="color: #75cbff">
+        ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
+      </p>
+      <p>Потягніть мишею, щоб озирнутися</p>
+      <button id="recover" style="width: 100%; margin-bottom: 10px">
+        R · Повернутися на дорогу
+      </button>
+      <p>
+        <a
+          style="position: static; color: #ffcf24; font-size: 13px"
+          target="_blank"
+          rel="noreferrer"
+          href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+          >Рельєф · Mapzen</a
+        >
+      </p>
+      <button id="resume">Продовжити</button>
+    </dialog>
+    <div id="loading">Завантажую Вінницю…</div>
+  </body>
+</html>
