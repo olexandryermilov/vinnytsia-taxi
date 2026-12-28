@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-BYZgtGft.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bc5CKHWL.css">
+    <script type="module" crossorigin src="./assets/index-sDGbi--m.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-_cDofXR3.css">
   </head>
   <body>
     <header class="panel">
@@ -67,20 +67,29 @@
       ><button data-code="KeyW">↑</button>
     </nav>
     <dialog class="panel">
-      <h2>Пауза</h2>
-      <p>W A S D / стрілки — рух</p>
-      <p>Пробіл — гальмо</p>
-      <p>E — прийняти, забрати, висадити</p>
-      <p>X — пропустити замовлення</p>
-      <p>M — мапа міста</p>
-      <p style="color: #67efbf">
-        F — до СТО або назад до замовлення<br />T — ремонт на СТО після
-        зупинки<br />2 ₴ за 1% стану кузова
-      </p>
-      <p style="color: #75cbff">
-        ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
-      </p>
-      <p>Потягніть мишею, щоб озирнутися</p>
+      <h2 id="menuTitle">Пауза</h2>
+      <p id="saveInfo" role="status"></p>
+      <div id="saves">
+        <button id="saveGame">Зберегти</button
+        ><button id="loadGame">Завантажити</button
+        ><button id="newGame">Нова гра</button>
+      </div>
+      <details>
+        <summary>Керування</summary>
+        <p>W A S D / стрілки — рух</p>
+        <p>Пробіл — гальмо</p>
+        <p>E — прийняти, забрати, висадити</p>
+        <p>X — пропустити замовлення</p>
+        <p>M — мапа міста</p>
+        <p style="color: #67efbf">
+          F — до СТО або назад до замовлення<br />T — ремонт на СТО після
+          зупинки<br />2 ₴ за 1% стану кузова
+        </p>
+        <p style="color: #75cbff">
+          ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
+        </p>
+        <p>Потягніть мишею, щоб озирнутися</p>
+      </details>
       <button id="recover" style="width: 100%; margin-bottom: 10px">
         R · Повернутися на дорогу
       </button>
