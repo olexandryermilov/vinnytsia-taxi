@@ -8,14 +8,19 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-BYLhxDMa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fbZTVs30.css">
+    <script type="module" crossorigin src="./assets/index-BYZgtGft.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bc5CKHWL.css">
   </head>
   <body>
     <header class="panel">
       <div class="logo"></div>
       <div>Вінниця<small id="street">Соборна вулиця</small></div>
     </header>
+    <button id="service" class="panel" hidden>
+      <i data-lucide="wrench"></i>
+      <span><b id="serviceTitle"></b><small id="serviceInfo"></small></span
+      ><kbd id="serviceKey">F</kbd>
+    </button>
     <aside>
       <div class="panel stats">
         <i data-lucide="wallet"></i><b id="cash">0 ₴</b><span></span
@@ -33,6 +38,7 @@
         <i data-lucide="radio"></i><strong id="status">Нове замовлення</strong
         ><b id="price"></b>
       </div>
+      <div id="bonus" hidden></div>
       <div id="stops">
         <div id="origin"></div>
         <div id="dest"></div>
@@ -67,6 +73,10 @@
       <p>E — прийняти, забрати, висадити</p>
       <p>X — пропустити замовлення</p>
       <p>M — мапа міста</p>
+      <p style="color: #67efbf">
+        F — до СТО або назад до замовлення<br />T — ремонт на СТО після
+        зупинки<br />2 ₴ за 1% стану кузова
+      </p>
       <p style="color: #75cbff">
         ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
       </p>
