@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-BpzTHT9x.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B5wtKTif.css">
+    <script type="module" crossorigin src="./assets/index-C0cmWBUJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cag59T07.css">
   </head>
   <body>
     <header class="panel">
@@ -117,15 +117,10 @@
           <option value="trips">За поїздками</option>
         </select>
         <div id="scores"></div>
-        <small
-          >Публічний нік для наступних рейсів. Залиште порожнім, щоб вийти з
-          рейтингу майбутніх рейсів.</small
-        >
-        <form id="profile">
-          <input id="nick" placeholder="Ваш нік" maxlength="20" /><button>
-            Зберегти
-          </button>
-        </form>
+        <small>Ваш нік у рейтингу генерується випадково.</small>
+        <p><output id="nick"></output></p>
+        <button id="nickRoll" type="button">Інший нік</button>
+        <button id="nickLeave" type="button">Вийти з рейтингу</button>
         <small id="participation"></small>
       </details>
       <details id="upgrade" hidden>
@@ -199,6 +194,16 @@
         >
       </p>
       <button id="resume">Продовжити</button>
+    </dialog>
+    <dialog id="nickAsk" class="panel" aria-labelledby="nickTitle">
+      <h2 id="nickTitle">Ви в рейтингу водіїв</h2>
+      <p>Ваш нік. Його бачать усі.</p>
+      <form method="dialog">
+        <p><output id="nickNew"></output></p>
+        <button id="nickReroll" type="button">Інший</button>
+        <button id="nickKeep">Залишити цей</button>
+      </form>
+      <small>Вийти з рейтингу: меню Esc → «Рейтинг водіїв».</small>
     </dialog>
     <div id="loading">Завантажую Вінницю…</div>
     <script>
