@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-CkPaLIhU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BG95gIz9.css">
+    <script type="module" crossorigin src="./assets/index-DdJchTiS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DXFcHeRw.css">
   </head>
   <body>
     <header class="panel">
@@ -56,6 +56,18 @@
       <span id="damage" hidden></span
       ><time id="clock" title="Місцевий час у Вінниці">--:--</time
       ><b id="km">0</b> км/год
+    </div>
+    <div id="devTime" hidden>
+      <input
+        id="devSlider"
+        type="range"
+        min="0"
+        max="1439"
+        step="1"
+        value="0"
+      />
+      <output id="devLabel">00:00</output>
+      <button id="devReset" type="button">Реальний час</button>
     </div>
     <div id="map" title="Мапа (M)" tabindex="0">
       <canvas width="500" height="500"></canvas><kbd>M</kbd>
