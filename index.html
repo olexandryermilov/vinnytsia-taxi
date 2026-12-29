@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-97HMpgfk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DGBq1rtt.css">
+    <script type="module" crossorigin src="./assets/index-DnTfIvj7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGIia9DS.css">
   </head>
   <body>
     <header class="panel">
@@ -107,6 +107,25 @@
         <button type="submit">Застосувати</button>
         <output id="result" aria-live="polite"></output>
       </form>
+      <details>
+        <summary>Повідомити про баг</summary>
+        <form id="bug">
+          <textarea
+            id="bugText"
+            aria-label="Опис багу"
+            placeholder="Що пішло не так?"
+            maxlength="1000"
+            rows="3"
+          ></textarea>
+          <p>
+            Додаються останні 30 с руху, стан гри, помилки, дані браузера й
+            кадр.
+          </p>
+          <button id="bugSend" type="submit">Надіслати репорт</button>
+          <output id="bugResult" aria-live="polite"></output>
+        </form>
+      </details>
+      <button id="fpsToggle" type="button">Показати / сховати FPS · `</button>
       <details>
         <summary>Керування</summary>
         <p>W A S D / стрілки — рух</p>
