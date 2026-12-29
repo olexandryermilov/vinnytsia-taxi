@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-sDGbi--m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-_cDofXR3.css">
+    <script type="module" crossorigin src="./assets/index-C6nbY5yt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DGBq1rtt.css">
   </head>
   <body>
     <header class="panel">
@@ -50,7 +50,8 @@
     </section>
     <div id="reroute" role="status" hidden>Маршрут оновлено</div>
     <div id="speed">
-      <span id="damage" hidden></span><b id="km">0</b> км/год
+      <span id="damage" hidden></span><time id="clock">08:00</time
+      ><b id="km">0</b> км/год
     </div>
     <button id="map" title="Мапа (M)">
       <canvas width="500" height="500"></canvas><kbd>M</kbd>
@@ -74,6 +75,38 @@
         ><button id="loadGame">Завантажити</button
         ><button id="newGame">Нова гра</button>
       </div>
+      <label id="viewChoice"
+        >Камера · C<select id="viewMode">
+          <option>Близько</option>
+          <option selected>Середньо</option>
+          <option>Далеко</option>
+          <option>Від першої особи</option>
+        </select></label
+      >
+      <label id="sound"
+        >Звук міста й авто<input
+          id="volume"
+          type="range"
+          min="0"
+          max="100"
+          value="55"
+      /></label>
+      <details id="shop">
+        <summary>Магазин скінів</summary>
+        <select id="category" aria-label="Транспорт"></select>
+        <div id="paints"></div>
+      </details>
+      <form id="cheats" autocomplete="off">
+        <input
+          id="code"
+          aria-label="Чіткод"
+          placeholder="Чіткод"
+          maxlength="24"
+          spellcheck="false"
+        />
+        <button type="submit">Застосувати</button>
+        <output id="result" aria-live="polite"></output>
+      </form>
       <details>
         <summary>Керування</summary>
         <p>W A S D / стрілки — рух</p>
@@ -87,6 +120,7 @@
         </p>
         <p style="color: #75cbff">
           ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
+          <span style="color: #c1a0ff">● Автобуси</span>
         </p>
         <p>Потягніть мишею, щоб озирнутися</p>
       </details>
