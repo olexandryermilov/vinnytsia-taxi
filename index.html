@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-Dg6AqKee.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DGIia9DS.css">
+    <script type="module" crossorigin src="./assets/index-KNwx642w.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DH2ECFxZ.css">
   </head>
   <body>
     <header class="panel">
@@ -67,6 +67,7 @@
       ><button data-code="KeyS">↓</button><button data-code="Space">■</button
       ><button data-code="KeyW">↑</button>
     </nav>
+    <button id="nearby" class="panel" hidden></button>
     <dialog class="panel">
       <h2 id="menuTitle">Пауза</h2>
       <p id="saveInfo" role="status"></p>
@@ -91,11 +92,34 @@
           max="100"
           value="55"
       /></label>
+      <details id="ranking">
+        <summary>Рейтинг водіїв</summary>
+        <select id="sort" aria-label="Сортування">
+          <option value="earned">За заробітком</option>
+          <option value="trips">За поїздками</option>
+        </select>
+        <div id="scores"></div>
+        <small
+          >Публічний нік для наступних рейсів. Залиште порожнім, щоб вийти з
+          рейтингу майбутніх рейсів.</small
+        >
+        <form id="profile">
+          <input id="nick" placeholder="Ваш нік" maxlength="20" /><button>
+            Зберегти
+          </button>
+        </form>
+        <small id="participation"></small>
+      </details>
+      <details id="upgrade" hidden>
+        <summary>СТО · Покращення</summary>
+        <div id="parts"></div>
+      </details>
       <details id="shop">
         <summary>Магазин скінів</summary>
         <select id="category" aria-label="Транспорт"></select>
         <div id="paints"></div>
       </details>
+      <button id="jump" hidden>DEV · Випадкова точка</button>
       <form id="cheats" autocomplete="off">
         <input
           id="code"
@@ -134,8 +158,9 @@
         <p>X — пропустити замовлення</p>
         <p>M — мапа міста</p>
         <p style="color: #67efbf">
-          F — до СТО або назад до замовлення<br />T — ремонт на СТО після
-          зупинки<br />2 ₴ за 1% стану кузова
+          Мапа · П — Преса, СТО — майстерня<br />B — покупки біля Преси або
+          СТО<br />F — до СТО або назад до замовлення<br />T — ремонт на СТО
+          після зупинки<br />2 ₴ за 1% стану кузова
         </p>
         <p style="color: #75cbff">
           ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
@@ -158,10 +183,15 @@
       <button id="resume">Продовжити</button>
     </dialog>
     <div id="loading">Завантажую Вінницю…</div>
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "fdf69bb2c506442a8aff498e0f3d47c4"}'
-    ></script>
+    <script>
+      if (location.hostname === "olexandryermilov.github.io") {
+        const beacon = document.createElement("script");
+        beacon.dataset.cfBeacon = JSON.stringify({
+          token: "fdf69bb2c506442a8aff498e0f3d47c4",
+        });
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        document.head.append(beacon);
+      }
+    </script>
   </body>
 </html>
