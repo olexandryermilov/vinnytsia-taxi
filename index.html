@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-CslcrJAN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cag59T07.css">
+    <script type="module" crossorigin src="./assets/index-B94gVHDp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CK5KwlEr.css">
   </head>
   <body>
     <header class="panel">
@@ -42,6 +42,9 @@
       <div id="stops">
         <div id="origin"></div>
         <div id="dest"></div>
+      </div>
+      <div id="expiry" title="Час на прийняття замовлення">
+        <span><i id="expiryBar"></i></span><time id="expiryTime">2:00</time>
       </div>
       <div class="row" id="buttons">
         <button id="accept">Прийняти <kbd>E</kbd></button
@@ -91,6 +94,15 @@
           <option selected>Середньо</option>
           <option>Далеко</option>
           <option>Від першої особи</option>
+        </select></label
+      >
+      <label id="seasonChoice"
+        >Сезон<select id="season">
+          <option value="">За календарем</option>
+          <option value="winter">Зима</option>
+          <option value="spring">Весна</option>
+          <option value="summer">Літо</option>
+          <option value="autumn">Осінь</option>
         </select></label
       >
       <label id="sound"
