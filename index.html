@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-KNwx642w.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DH2ECFxZ.css">
+    <script type="module" crossorigin src="./assets/index-sUbG37nR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-RPgJrl3O.css">
   </head>
   <body>
     <header class="panel">
@@ -53,9 +53,17 @@
       <span id="damage" hidden></span><time id="clock">08:00</time
       ><b id="km">0</b> км/год
     </div>
-    <button id="map" title="Мапа (M)">
+    <div id="map" title="Мапа (M)" tabindex="0">
       <canvas width="500" height="500"></canvas><kbd>M</kbd>
-    </button>
+      <div id="mapTip" hidden></div>
+      <div id="mapTools">
+        <button id="mapIn" title="Наблизити">+</button>
+        <button id="mapOut" title="Віддалити">−</button>
+        <button id="mapCar" title="До авто">◎</button>
+        <button id="mapClear" title="Прибрати маршрут" hidden>⌫</button>
+        <button id="mapClose" title="Закрити (M)">✕</button>
+      </div>
+    </div>
     <a
       href="https://www.openstreetmap.org/copyright"
       target="_blank"
