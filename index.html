@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-sUbG37nR.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-RPgJrl3O.css">
+    <script type="module" crossorigin src="./assets/index-BJlgGC2L.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5wtKTif.css">
   </head>
   <body>
     <header class="panel">
@@ -50,7 +50,8 @@
     </section>
     <div id="reroute" role="status" hidden>Маршрут оновлено</div>
     <div id="speed">
-      <span id="damage" hidden></span><time id="clock">08:00</time
+      <span id="damage" hidden></span
+      ><time id="clock" title="Місцевий час у Вінниці">--:--</time
       ><b id="km">0</b> км/год
     </div>
     <div id="map" title="Мапа (M)" tabindex="0">
@@ -100,6 +101,15 @@
           max="100"
           value="55"
       /></label>
+      <details id="timetable">
+        <summary>Розклад транспорту</summary>
+        <select id="direction" aria-label="Маршрут і напрямок"></select>
+        <div id="times"></div>
+        <small
+          >Планові відправлення з кінцевої. Тролейбусів №8 і №6а немає в
+          розкладі.</small
+        >
+      </details>
       <details id="ranking">
         <summary>Рейтинг водіїв</summary>
         <select id="sort" aria-label="Сортування">
