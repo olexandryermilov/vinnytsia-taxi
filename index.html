@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-C2zC_H7V.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bnxvr_jp.css">
+    <script type="module" crossorigin src="./assets/index-BXrpkV0P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BcXl-wOL.css">
   </head>
   <body>
     <header class="panel">
@@ -52,6 +52,14 @@
       </div>
     </section>
     <div id="reroute" role="status" hidden>Маршрут оновлено</div>
+    <div id="toast" class="panel" role="status" aria-live="polite" hidden>
+      <i data-lucide="trophy"></i>
+      <div>
+        <small>Досягнення відкрито</small>
+        <strong id="toastTitle"></strong>
+        <span id="toastDesc"></span>
+      </div>
+    </div>
     <div id="speed">
       <span id="damage" hidden></span
       ><time id="clock" title="Місцевий час у Вінниці">--:--</time
@@ -155,6 +163,13 @@
         <button id="nickRoll" type="button">Інший нік</button>
         <button id="nickLeave" type="button">Вийти з рейтингу</button>
         <small id="participation"></small>
+      </details>
+      <details id="achievements">
+        <summary id="achievementsSummary">Досягнення</summary>
+        <div id="achProgress">
+          <span><i id="achBar"></i></span>
+        </div>
+        <div id="achList"></div>
       </details>
       <details id="upgrade" hidden>
         <summary>СТО · Автопарк і покращення</summary>
