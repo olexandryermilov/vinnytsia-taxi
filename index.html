@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-CRrh8j_c.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BcXl-wOL.css">
+    <script type="module" crossorigin src="./assets/index-CfjCE-kL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-e3LmkQDa.css">
   </head>
   <body>
     <header class="panel">
@@ -106,145 +106,167 @@
     <dialog class="panel">
       <h2 id="menuTitle">Пауза</h2>
       <p id="saveInfo" role="status"></p>
-      <div id="saves">
-        <button id="saveGame">Зберегти</button
-        ><button id="loadGame">Завантажити</button
-        ><button id="newGame">Нова гра</button>
+      <div id="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="play" aria-selected="true">
+          Гра
+        </button>
+        <button type="button" role="tab" data-tab="city" aria-selected="false">
+          Місто
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-tab="settings"
+          aria-selected="false"
+        >
+          Налаштування
+        </button>
       </div>
-      <label id="viewChoice"
-        >Камера · C<select id="viewMode">
-          <option>Близько</option>
-          <option selected>Середньо</option>
-          <option>Далеко</option>
-          <option>Від першої особи</option>
-        </select></label
-      >
-      <label id="seasonChoice"
-        >Сезон<select id="season">
-          <option value="">За календарем</option>
-          <option value="winter">Зима</option>
-          <option value="spring">Весна</option>
-          <option value="summer">Літо</option>
-          <option value="autumn">Осінь</option>
-        </select></label
-      >
-      <label id="speedChoice"
-        >Час у місті<select id="timeSpeed">
-          <option value="1">Реальний час</option>
-          <option value="5">5× реальний час</option>
-        </select></label
-      >
-      <label id="sound"
-        >Звук міста й авто<input
-          id="volume"
-          type="range"
-          min="0"
-          max="100"
-          value="55"
-      /></label>
-      <details id="timetable">
-        <summary>Розклад транспорту</summary>
-        <select id="direction" aria-label="Маршрут і напрямок"></select>
-        <div id="times"></div>
-        <small
-          >Планові відправлення з кінцевої. Тролейбусів №8 і №6а немає в
-          розкладі.</small
-        >
-      </details>
-      <details id="ranking">
-        <summary>Рейтинг водіїв</summary>
-        <select id="sort" aria-label="Сортування">
-          <option value="earned">За заробітком</option>
-          <option value="trips">За поїздками</option>
-        </select>
-        <div id="scores"></div>
-        <small>Ваш нік у рейтингу генерується випадково.</small>
-        <p><output id="nick"></output></p>
-        <button id="nickRoll" type="button">Інший нік</button>
-        <button id="nickLeave" type="button">Вийти з рейтингу</button>
-        <small id="participation"></small>
-      </details>
-      <details id="achievements">
-        <summary id="achievementsSummary">Досягнення</summary>
-        <div id="achProgress">
-          <span><i id="achBar"></i></span>
+      <div class="tab" id="tab-play" role="tabpanel">
+        <div id="saves">
+          <button id="saveGame">Зберегти</button
+          ><button id="loadGame">Завантажити</button
+          ><button id="newGame">Нова гра</button>
         </div>
-        <div id="achList"></div>
-      </details>
-      <details id="upgrade" hidden>
-        <summary>СТО · Автопарк і покращення</summary>
-        <strong id="currentTaxi" aria-live="polite"></strong>
-        <button id="repair" type="button" hidden></button>
-        <div id="parts"></div>
-        <div id="fleet"></div>
-      </details>
-      <details id="shop" hidden>
-        <summary>Магазин скінів</summary>
-        <select id="category" aria-label="Транспорт"></select>
-        <div id="paints"></div>
-      </details>
-      <button id="jump" hidden>DEV · Випадкова точка</button>
-      <form id="cheats" autocomplete="off">
-        <input
-          id="code"
-          aria-label="Чіткод"
-          placeholder="Чіткод"
-          maxlength="24"
-          spellcheck="false"
-        />
-        <button type="submit">Застосувати</button>
-        <output id="result" aria-live="polite"></output>
-      </form>
-      <details>
-        <summary>Повідомити про баг</summary>
-        <form id="bug">
-          <textarea
-            id="bugText"
-            aria-label="Опис багу"
-            placeholder="Що пішло не так?"
-            maxlength="1000"
-            rows="3"
-          ></textarea>
-          <p>
-            Додаються останні 30 с руху, стан гри, помилки, дані браузера й
-            кадр.
+        <details id="upgrade" hidden>
+          <summary>СТО · Автопарк і покращення</summary>
+          <strong id="currentTaxi" aria-live="polite"></strong>
+          <button id="repair" type="button" hidden></button>
+          <div id="parts"></div>
+          <div id="fleet"></div>
+        </details>
+        <details id="shop" hidden>
+          <summary>Магазин скінів</summary>
+          <select id="category" aria-label="Транспорт"></select>
+          <div id="paints"></div>
+        </details>
+        <details>
+          <summary>Керування</summary>
+          <p>W A S D / стрілки — рух</p>
+          <p>Пробіл — гальмо</p>
+          <p>E — прийняти, забрати, висадити</p>
+          <p>X — пропустити замовлення</p>
+          <p>M — мапа міста</p>
+          <p style="color: #67efbf">
+            Мапа · П — Преса, СТО — майстерня<br />B — покупки біля Преси або
+            СТО<br />F — до СТО або назад до замовлення<br />T — ремонт на СТО
+            після зупинки<br />Вартість 1% ремонту залежить від авто
           </p>
-          <button id="bugSend" type="submit">Надіслати репорт</button>
-          <output id="bugResult" aria-live="polite"></output>
-        </form>
-      </details>
-      <button id="fpsToggle" type="button">Показати / сховати FPS · `</button>
-      <details>
-        <summary>Керування</summary>
-        <p>W A S D / стрілки — рух</p>
-        <p>Пробіл — гальмо</p>
-        <p>E — прийняти, забрати, висадити</p>
-        <p>X — пропустити замовлення</p>
-        <p>M — мапа міста</p>
-        <p style="color: #67efbf">
-          Мапа · П — Преса, СТО — майстерня<br />B — покупки біля Преси або
-          СТО<br />F — до СТО або назад до замовлення<br />T — ремонт на СТО
-          після зупинки<br />Вартість 1% ремонту залежить від авто
-        </p>
-        <p style="color: #75cbff">
-          ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
-          <span style="color: #c1a0ff">● Автобуси</span>
-        </p>
-        <p>Потягніть мишею, щоб озирнутися</p>
-      </details>
-      <button id="recover" style="width: 100%; margin-bottom: 10px">
-        R · Повернутися на дорогу
-      </button>
-      <p>
-        <a
-          style="position: static; color: #ffcf24; font-size: 13px"
-          target="_blank"
-          rel="noreferrer"
-          href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
-          >Рельєф · Mapzen</a
+          <p style="color: #75cbff">
+            ● Трамваї <span style="color: #ff9b40">● Тролейбуси</span>
+            <span style="color: #c1a0ff">● Автобуси</span>
+          </p>
+          <p>Потягніть мишею, щоб озирнутися</p>
+        </details>
+      </div>
+      <div class="tab" id="tab-city" role="tabpanel" hidden>
+        <details id="timetable">
+          <summary>Розклад транспорту</summary>
+          <select id="direction" aria-label="Маршрут і напрямок"></select>
+          <div id="times"></div>
+          <small
+            >Планові відправлення з кінцевої. Тролейбусів №8 і №6а немає в
+            розкладі.</small
+          >
+        </details>
+        <details id="ranking">
+          <summary>Рейтинг водіїв</summary>
+          <select id="sort" aria-label="Сортування">
+            <option value="earned">За заробітком</option>
+            <option value="trips">За поїздками</option>
+          </select>
+          <div id="scores"></div>
+          <small>Ваш нік у рейтингу генерується випадково.</small>
+          <p><output id="nick"></output></p>
+          <button id="nickRoll" type="button">Інший нік</button>
+          <button id="nickLeave" type="button">Вийти з рейтингу</button>
+          <small id="participation"></small>
+        </details>
+        <details id="achievements">
+          <summary id="achievementsSummary">Досягнення</summary>
+          <div id="achProgress">
+            <span><i id="achBar"></i></span>
+          </div>
+          <div id="achList"></div>
+        </details>
+      </div>
+      <div class="tab" id="tab-settings" role="tabpanel" hidden>
+        <label id="viewChoice"
+          >Камера · C<select id="viewMode">
+            <option>Близько</option>
+            <option selected>Середньо</option>
+            <option>Далеко</option>
+            <option>Від першої особи</option>
+          </select></label
         >
-      </p>
-      <button id="resume">Продовжити</button>
+        <label id="seasonChoice"
+          >Сезон<select id="season">
+            <option value="">За календарем</option>
+            <option value="winter">Зима</option>
+            <option value="spring">Весна</option>
+            <option value="summer">Літо</option>
+            <option value="autumn">Осінь</option>
+          </select></label
+        >
+        <label id="speedChoice"
+          >Час у місті<select id="timeSpeed">
+            <option value="1">Реальний час</option>
+            <option value="5">5× реальний час</option>
+          </select></label
+        >
+        <label id="sound"
+          >Звук міста й авто<input
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="55"
+        /></label>
+        <button id="fpsToggle" type="button">Показати / сховати FPS · `</button>
+        <details>
+          <summary>Повідомити про баг</summary>
+          <form id="bug">
+            <textarea
+              id="bugText"
+              aria-label="Опис багу"
+              placeholder="Що пішло не так?"
+              maxlength="1000"
+              rows="3"
+            ></textarea>
+            <p>
+              Додаються останні 30 с руху, стан гри, помилки, дані браузера й
+              кадр.
+            </p>
+            <button id="bugSend" type="submit">Надіслати репорт</button>
+            <output id="bugResult" aria-live="polite"></output>
+          </form>
+        </details>
+        <form id="cheats" autocomplete="off">
+          <input
+            id="code"
+            aria-label="Чіткод"
+            placeholder="Чіткод"
+            maxlength="24"
+            spellcheck="false"
+          />
+          <button type="submit">Застосувати</button>
+          <output id="result" aria-live="polite"></output>
+        </form>
+        <button id="jump" hidden>DEV · Випадкова точка</button>
+        <p>
+          <a
+            style="position: static; color: #ffcf24; font-size: 13px"
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+            >Рельєф · Mapzen</a
+          >
+        </p>
+      </div>
+      <div id="menuFoot">
+        <button id="recover">На дорогу · R</button>
+        <button id="resume">Продовжити</button>
+      </div>
     </dialog>
     <dialog id="nickAsk" class="panel" aria-labelledby="nickTitle">
       <h2 id="nickTitle">Ви в рейтингу водіїв</h2>
