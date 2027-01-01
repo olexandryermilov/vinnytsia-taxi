@@ -8,8 +8,8 @@
     />
     <title>Вінниця • Таксі</title>
     <link rel="icon" href="data:," />
-    <script type="module" crossorigin src="./assets/index-_YCeMNu-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-e3LmkQDa.css">
+    <script type="module" crossorigin src="./assets/index-DF9X0yL5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BAngNQtF.css">
   </head>
   <body>
     <header class="panel">
@@ -51,6 +51,12 @@
         ><button id="skip" title="Пропустити"><i data-lucide="x"></i></button>
       </div>
     </section>
+    <div id="coach" class="panel" role="status" hidden>
+      <small id="coachStep"></small>
+      <strong id="coachTitle"></strong>
+      <span id="coachText"></span>
+      <button id="coachClose" type="button">Пропустити</button>
+    </div>
     <div id="reroute" role="status" hidden>Маршрут оновлено</div>
     <div id="toast" class="panel" role="status" aria-live="polite" hidden>
       <i data-lucide="trophy"></i>
@@ -140,6 +146,7 @@
           <select id="category" aria-label="Транспорт"></select>
           <div id="paints"></div>
         </details>
+        <button id="coachReplay" type="button">Пройти туторіал</button>
         <details>
           <summary>Керування</summary>
           <p>W A S D / стрілки — рух</p>
